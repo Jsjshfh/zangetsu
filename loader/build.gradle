@@ -1,10 +1,21 @@
+cat << 'EOF' > ~/zangetsu/loader/build.gradle
 buildscript {
-    repositories { google(); mavenCentral() }
+    repositories {
+        google()
+        mavenCentral()
+    }
     dependencies {
         classpath 'com.android.tools.build:gradle:8.1.4'
     }
 }
+
 apply plugin: 'com.android.application'
+
+repositories {
+    google()
+    mavenCentral()
+    maven { url 'https://api.xposed.info/' }
+}
 
 android {
     namespace 'com.zangetsu.loader'
@@ -41,3 +52,4 @@ task copyNativeLib(type: Copy) {
 }
 
 preBuild.dependsOn copyNativeLib
+EOF

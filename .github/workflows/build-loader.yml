@@ -1,3 +1,4 @@
+cat << 'EOF' > ~/zangetsu/.github/workflows/build-loader.yml
 name: Build Loader APK
 
 on:
@@ -20,6 +21,8 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-34' 'build-tools;34.0.0'
 
       - name: Setup NDK
         uses: nttld/setup-ndk@v1
@@ -35,14 +38,19 @@ jobs:
             -DCMAKE_BUILD_TYPE=Release
           cmake --build build --config Release
 
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: 8.2
+
       - name: Build loader APK
         run: |
           cd loader
-          gradle wrapper
-          ./gradlew assembleRelease
+          gradle assembleRelease --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: zangetsu-loader-apk
           path: loader/build/outputs/apk/release/*.apk
+EOF
