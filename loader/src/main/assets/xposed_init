@@ -1,0 +1,3 @@
+cat ~/zangetsu/loader/src/main/assets/xposed_init
+ls -la ~/zangetsu/loader/src/main/assets/
+

@@ -1,0 +1,43 @@
+buildscript {
+    repositories { google(); mavenCentral() }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.1.4'
+    }
+}
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'com.zangetsu.loader'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.zangetsu.loader"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    compileOnly 'de.robv.android.xposed:api:82'
+}
+
+task copyNativeLib(type: Copy) {
+    from '../build/libzangetsu.so'
+    into 'src/main/assets'
+    rename { 'libzangetsu.so' }
+}
+
+preBuild.dependsOn copyNativeLib
