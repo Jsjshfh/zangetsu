@@ -1,4 +1,3 @@
-cat << 'EOF' > ~/zangetsu/loader/build.gradle
 buildscript {
     repositories {
         google()
@@ -52,4 +51,3 @@ task copyNativeLib(type: Copy) {
 }
 
 preBuild.dependsOn copyNativeLib
-EOF
